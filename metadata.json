@@ -1,0 +1,6 @@
+{
+  "name": "Task Winner",
+  "description": "Download Task Winner for Android (APK) or access the web platform to complete daily earning tasks and receive instant payouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

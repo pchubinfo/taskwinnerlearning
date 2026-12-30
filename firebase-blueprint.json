@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Comment": {
+      "title": "Comment",
+      "description": "A public guest comment posted on the Task Winner landing page (no PII, no login required).",
+      "type": "object",
+      "properties": {
+        "authorName": {
+          "type": "string",
+          "description": "Display name entered by the commenter.",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "text": {
+          "type": "string",
+          "description": "Comment body text.",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Total number of likes on this comment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the comment was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the comment was last updated."
+        }
+      },
+      "required": [
+        "authorName",
+        "text",
+        "likesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/comments/{commentId}": {
+      "schema": {
+        "$ref": "#/entities/Comment"
+      },
+      "description": "Public comments with validated guest submission and like counters."
+    }
+  }
+}
